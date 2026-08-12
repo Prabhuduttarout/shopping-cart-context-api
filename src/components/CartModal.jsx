@@ -3,13 +3,13 @@ import styles from "../styles/CartModal.module.css";
 import { useCustomeContextHook } from "../itemContext";
 
 function CartModal() {
-  const{total,handleReset,toggleModal,cartItem} = useCustomeContextHook()
+  const{total,clear,toggleModal,cartItem} = useCustomeContextHook()
   return (
     <div className={styles.cartModal}>
       <div className={styles.closeButton} onClick={toggleModal}>
         Close
       </div>
-      <div className={styles.clearButton} onClick={handleReset}>
+      <div className={styles.clearButton} onClick={clear}>
         Clear
       </div>
       <div className={styles.itemContainer}>

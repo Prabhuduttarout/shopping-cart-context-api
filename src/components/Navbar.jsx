@@ -6,13 +6,13 @@ import { useCustomeContextHook } from "../itemContext";
 
 function Navbar() {
   // const {total,item} = useContext(itemContext)
-const{total,item,handleReset,toggleModal} = useCustomeContextHook()
+const{total,item,clear,toggleModal} = useCustomeContextHook()
   return (
     <div className={styles.container}>
       <h1>Total : &#x20B9; {total}</h1>
       <h1>Items: {item}</h1>
       <button className={styles.itemButton} onClick={toggleModal} >Cart</button>
-      <button className={styles.itemButton} onClick={handleReset} >Reset</button>
+      <button className={styles.itemButton} onClick={clear} >Reset</button>
     </div>
   );
 }

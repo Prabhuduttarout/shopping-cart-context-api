@@ -28,22 +28,37 @@ function CustomContexProvider(props){
             setCartItem([...cartItem,{...itemData,qnty:1}]);
 
         }else{
-            // setCartItem(cartItem.map((item,index)=>index === itemPosn ? {...item,qnty:item.qnty+1} :  item))
-            cartItem[itemPosn].qnty++;
-            setCartItem(cartItem);
+            setCartItem(cartItem.map((item,index)=>index === itemPosn ? {...item,qnty:item.qnty+1} :  item))
+            // cartItem[itemPosn].qnty++; //!(Not recommended as React state should be treated as immutable.)
+            // setCartItem(cartItem);
         }
         
     };
 
-    const handleRemove = (price) => {
+    const handleRemove = (itemData) => {
         if(total <= 0){
         return;
         }
-        setTotal(total-price)
+        console.log(cartItem);
+        
+        let itemPosn = cartItem.findIndex((item) => item.id === itemData.id );
+        if(itemPosn === -1){
+            return;
+        }else{
+            if(cartItem[itemPosn].qnty == 1){
+                setCartItem(cartItem.filter((item)=> item.id !== itemData.id))
+            }else{
+                setCartItem(cartItem.map((item,index)=>index === itemPosn ? {...item,qnty:item.qnty-1} :  item))
+                // cartItem[itemPosn].qnty--;
+                // setCartItem(cartItem);
+            }
+            
+        }
+        setTotal(total-itemData.price)
         setItem(item-1)
     };
 
-    const handleReset = () => {
+    const clear = () => {
         setTotal(0)
         setItem(0)
         setCartItem([])
@@ -52,13 +67,9 @@ function CustomContexProvider(props){
     const toggleModal = ()=>{
         setShowCart(!showCart)
     }
-
-    const updateCartItem = (item)=>{
-
-    }
    
     return (
-        <itemContext.Provider  value={{total,item,handleAdd,handleRemove,handleReset,toggleModal,cartItem,cartItem,updateCartItem}}>
+        <itemContext.Provider  value={{total,item,handleAdd,handleRemove,clear,toggleModal,cartItem}}>
             {showCart && <CartModal/>}
             {props.children}
         </itemContext.Provider>
